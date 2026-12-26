@@ -1,3 +1,5 @@
+# This is my new year project, this program asks for a cryptocurrency and gives you all the details
+
 # You will need to install requests
 import requests
 
