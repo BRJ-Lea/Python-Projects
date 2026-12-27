@@ -31,7 +31,7 @@ class FindPriceData:
 
         self.url = f'{self.baseURL}/coins/{coinID}/history'
 
-    def callData(self):
+    def call(self):
         
         self.Session = requests.Session()
 
@@ -46,8 +46,16 @@ class FindPriceData:
             print('Connection timed out')
 
         if self.response.status_code == 200:
-            pass
+            self.json = self.response.json()
+
+            self.fetchData()
+
         elif self.response.status_code == 401:
             print('Invalid key.')
+
         else:
             print(f'Error with Coin Gecko (error code: {self.response.status_code})')
+
+
+    def fetchData(self):
+        pass
