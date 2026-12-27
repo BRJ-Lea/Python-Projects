@@ -27,9 +27,8 @@ class FindPriceData:
 
         self.coinID = coinID
 
-        self.url = f'{os.getenv('baseCoinGeckoURL')}/coins/{coinID}/history'
+        self.url = f'{os.getenv('baseCoinGeckoURL')}/coins/{self.coinID}/market_chart'
 
-        self.url = f'{self.baseURL}/coins/{coinID}/history'
 
     def call(self):
         
@@ -39,8 +38,11 @@ class FindPriceData:
 
         try:
             self.response = self.Session.get(self.url, 
-                                            params= {'days': 30, 
-                                                    'vs_currencies': 'gbp'}, 
+                                            params= { 
+                                                     'vs_currency': 'gbp', 
+                                                     'days': 30,
+                                                     'interval': 'daily', 
+                                                     'precision': 2}, 
                                             timeout= 7)
         except TimeoutError:
             print('Connection timed out')
@@ -48,7 +50,7 @@ class FindPriceData:
         if self.response.status_code == 200:
             self.json = self.response.json()
 
-            self.fetchData()
+            self.formatData()
 
         elif self.response.status_code == 401:
             print('Invalid key.')
@@ -57,5 +59,10 @@ class FindPriceData:
             print(f'Error with Coin Gecko (error code: {self.response.status_code})')
 
 
-    def fetchData(self):
-        pass
+    def formatData(self):
+        print(self.json)
+
+
+value1 = FindPriceData(userApiKey, coinID)
+
+value1.call()
