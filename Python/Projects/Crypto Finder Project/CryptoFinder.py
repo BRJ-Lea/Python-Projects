@@ -62,7 +62,7 @@ class FindPriceData:
                 self.highest.append(values[1])
 
             for values in self.json['total_volumes']:
-                self.traded.append(values[1])
+                self.traded.append(round(values[1]))
 
             self.outputData()
 
@@ -75,7 +75,16 @@ class FindPriceData:
 
     def outputData(self):
         print()
-        print('Currently under works!')
+        print(f'Prices: {self.currency.upper()} {self.prices}')
+
+        print()
+        print(f'Highest prices: {self.currency.upper()} {self.highest}')
+
+        print()
+        print(f'Amounts traded: {self.traded}')
+
+        print()
+        print('Unfortunatley, as of right now the Coin Gecko endpoint used only returns these three values, other endpoints do not do the historical charts the same way.')
 
 
 while True:
