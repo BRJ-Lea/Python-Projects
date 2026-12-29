@@ -16,10 +16,20 @@ env = dotenv.load_dotenv()
 if env:
     userApiKey = os.getenv('coinGeckoKey')
 else:
-    userApiKey = input('Please enter your API key: ')
+    userApiKey = input('Please enter your API key (leave empty if you do not have one): ')
 
 
-class FindPriceData:
+
+class FindPriceDataWITHKEY:
+
+    def checkUserExists():
+        if userApiKey == '':
+            key = False
+        else:
+            key = userApiKey
+
+        return key
+        
 
     def __init__(self, userApiKey, coinID, moneyCurrency):
         self.userApiKey = userApiKey
@@ -28,7 +38,7 @@ class FindPriceData:
 
         self.currency = moneyCurrency
 
-        self.url = f'{os.getenv('baseCoinGeckoURL')}/coins/{self.coinID}/market_chart'
+        self.url = f'https://api.coingecko.com/api/v3/coins/{self.coinID}/market_chart'
 
 
     def call(self):
@@ -87,50 +97,66 @@ class FindPriceData:
         print('Unfortunatley, as of right now the Coin Gecko endpoint used only returns these three values, other endpoints do not do the historical charts the same way.')
 
 
+
+key = FindPriceDataWITHKEY.checkUserExists()
+    
+
+def noKey():
+        print('You have limited access to the data available.')
+        # Put what will happen if the user has no key
+
+
+
 while True:
 
     if __name__ == '__main__':
 
-        print()
-        coinID = input('Please enter the cryptocurrency you would like to find: ').lower()
+        if key == userApiKey:
 
-        print()
-        moneyCurrency = input("Please enter your country's currency in 3 letters (eg, usd): ").lower()
+            print()
+            coinID = input('Please enter the cryptocurrency you would like to find: ').lower()
 
-        print()
-        run = input(f'Do you want to find data on the last 30 days of {coinID}? (y/n): ').lower()
+            print()
+            moneyCurrency = input("Please enter your country's currency in 3 letters (eg, usd): ").lower()
 
-        while True:
-            if run == 'y':
+            print()
+            run = input(f'Do you want to find data on the last 30 days of {coinID}? (y/n): ').lower()
 
-                cryptoData = FindPriceData(userApiKey, coinID, moneyCurrency)
-                cryptoData.call()
+            while True:
+                if run == 'y':
 
-                print()
-                redo = input('Do you want to do it again for a different currency? (y/n): ').lower()
-
-                if redo == 'y':
+                    cryptoData = FindPriceDataWITHKEY(userApiKey, coinID, moneyCurrency)
+                    cryptoData.call()
 
                     print()
-                    coinID = input('What is the new currency: ').lower()
-                    
-                    
-                    continue
+                    redo = input('Do you want to do it again for a different currency? (y/n): ').lower()
 
-                elif redo == 'n':
+                    if redo == 'y':
+
+                        print()
+                        coinID = input('What is the new currency: ').lower()
+                            
+                            
+                        continue
+
+                    elif redo == 'n':
+                        exit()
+
+                    else:
+                        print()
+                        print(f'{redo} is not valid!')
+                        break
+                            
+
+
+                elif run == 'n':
                     exit()
 
                 else:
                     print()
-                    print(f'{redo} is not valid!')
+                    print(f'{run} is invalid!')
                     break
-                    
 
-
-            elif run == 'n':
-                exit()
-
-            else:
-                print()
-                print(f'{run} is invalid!')
-                break
+        elif key == False:
+            noKey()
+            break
